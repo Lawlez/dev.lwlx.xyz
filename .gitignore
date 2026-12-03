@@ -7,4 +7,5 @@ md/.DS_Store
 build/
 out/
 .dccache
+*.tsbuildinfo
 /tmp
