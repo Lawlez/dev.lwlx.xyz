@@ -1,0 +1,19 @@
+<!-- @dsCard group="Components" viewport="1200x620" name="Layout" subtitle="TopBar · Hero · GutterRow · Footer" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;background:var(--surface-page)}.lbl{font:400 11px var(--font-mono);color:var(--text-dim);margin:0 0 8px}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const NS = window.DevLwlxXyzDesignSystem_6e750b;
+const { TopBar, Hero, GutterRow, Footer, Redacted } = NS;
+function App(){return <div>
+<TopBar items={[{label:'CH / ZRH'},{label:'v2.0.0'},{label:'github ↗',href:'#'},{label:'twitter ↗',href:'#'}]} />
+<Hero intro={<>Writeups, cheatsheets and research from someone paid to <Redacted>break your login form</Redacted>. And the occasional code project.</>} hex="6465 762f 7365 632f 6f70 7320 626c 6f67" hexLabel="dev/sec/ops blog" />
+<GutterRow offset="00000080" hover><span style={{font:'400 13px var(--font-mono)',color:'var(--text-meta)'}}>GutterRow · hover me — blue highlighter fill</span></GutterRow>
+<GutterRow offset="00000090"><span style={{font:'400 13px var(--font-mono)',color:'var(--text-meta)'}}>-- more -- <span style={{color:'var(--text-heading)'}}>(0x0e – 0x00)</span></span></GutterRow>
+<Footer left="© lwlx. 2026 — open source security & dev blog" right="@0x0000005 · github.com/Lawlez" />
+</div>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

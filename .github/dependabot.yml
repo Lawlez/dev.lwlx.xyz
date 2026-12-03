@@ -1,0 +1,7 @@
+# Keep GitHub Actions up to date (npm security updates are configured in the repo settings).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

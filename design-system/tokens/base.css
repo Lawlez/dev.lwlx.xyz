@@ -1,0 +1,6 @@
+html,body{background:var(--surface-page);color:var(--text-body);font-family:var(--font-body);margin:0}
+*{box-sizing:border-box}
+::selection{background:var(--highlight-bg);color:var(--highlight-fg)}
+a{color:var(--link);text-decoration:none}
+a:hover{color:var(--link-hover)}
+code,pre,kbd,samp{font-family:var(--font-mono);font-variant-ligatures:contextual}

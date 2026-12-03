@@ -1,9 +1,9 @@
 <p align="center">
-  <h1 align="center">dev.lwlx.xyz v2.0.0</h1>
+  <h1 align="center">dev.lwlx.xyz v3.0.0</h1>
 </p>
 <p align="center">
   A high-performance developer blog modernized for 2026.<br/>
-  <b>Next.js 16 (App Router)</b> • <b>React 19</b> • <b>MUI v9</b><br/>
+  <b>Next.js 16 (App Router)</b> • <b>React 19</b> • <b>xxd design system</b><br/>
   <b>unified/remark/rehype</b> • <b>Shiki Highlighting</b> • <b>TypeScript</b>
 </p>
 <p align="center">
@@ -16,7 +16,7 @@ Visual Continuity • Speed Focused
 - **Next.js 16 App Router**: Leverages React Server Components for zero-bundle markdown rendering.
 - **Unified Pipeline**: Modern markdown processing with `unified`, `remark`, and `rehype`.
 - **Shiki Highlighting**: Beautiful, accurate syntax highlighting with a custom dark theme.
-- **MUI v9**: Sleek, modern components using the latest Material UI standards.
+- **xxd design system**: the blog laid out like hex-dump output, plain CSS on design tokens from `design-system/`.
 - **Node.js Primary**: Optimized for running as a Node.js server with full SSR support.
 - **Static Export**: Optional `output: 'export'` support for static hosting.
 - **SEO & Performance**: Optimized metadata, auto-generated sitemap, and robots.txt.
@@ -36,10 +36,10 @@ Here's is an abbreviated version of the project structure. Certain config files 
 ├── README.md
 ├── public // static assets (images, fonts, etc.)
 ├── app // App Router directory
-|   ├── layout.tsx // Root layout (Metadata, Google Analytics)
-|   ├── Providers.tsx // Client-side providers (MUI Theme, Emotion Cache)
+|   ├── layout.tsx // Root layout (Metadata, fonts, Google Analytics)
+|   ├── globals.css // Design tokens + all component and prose styles
 |   ├── page.tsx // Homepage (Server Component)
-|   ├── HomeContent.tsx // Interactive homepage UI (Client Component)
+|   ├── not-found.tsx // 0x194 page
 |   ├── blog
 |       ├── [slug]
 |           ├── page.tsx // Blog post route (Static Params + Metadata)
@@ -49,13 +49,16 @@ Here's is an abbreviated version of the project structure. Certain config files 
 |   ├── blog
 |       ├── post.md // MD files are read by fs on the server
 ├── components
-|   ├── BlogPost.tsx
-|   ├── Footer.tsx
-|   ├── Header.tsx
-|   ├── Markdown.tsx // Renders processed HTML
-|   ├── MaterialPostCard.tsx // Modernized with MUI sx prop
+|   ├── BlogPost.tsx // Article screen
+|   ├── NotFoundScreen.tsx
+|   ├── Markdown.tsx // Renders processed HTML (.ds-prose)
+|   ├── layout // GutterRow, TopBar, Hero, Footer
+|   ├── content // FeaturedPost, PostRow, PostList, TableOfContents
+|   ├── inline // Redacted, Badge, Kbd, InlineCode, TagPath, Button
+├── design-system // Design system export (tokens, guidelines, reference components, UI kit)
 ├── lib
-|   ├── markdown.ts // Unified/Remark/Rehype/Shiki pipeline
+|   ├── markdown.ts // Unified/Remark/Rehype/Shiki pipeline, section numbering + TOC
+|   ├── post-format.ts // Hex indices, offsets, Swiss dates, title/badge parsing
 ├── loader.ts // Server-side markdown loading (fs-based)
 ├── tsconfig.json
 ├── package.json
@@ -69,9 +72,11 @@ The file `[blog].ts` follows the Next.js convention of using square brackets to 
 
 ## Styling
 
-dev.lwlx.xyz v2.0 uses **MUI v9** for its design system. All legacy `makeStyles` (JSS) styling has been removed in favor of the modern `sx` prop and `styled()` API. This ensures full compatibility with the App Router and React Server Components.
+The site follows the **"xxd" design system** in `design-system/` (start with `design-system/README.md`): a 96px hex-offset gutter, hex post indices, condensed uppercase Archivo display type, Fira Code meta, a blue row highlighter on hover and redaction bars that declassify on hover. No cards, no shadows, no radii.
 
-The markdown rendering in `/components/Markdown.tsx` uses standard CSS classes to style the output of the unified pipeline, maintaining the signature dark neumorphic look.
+- Tokens (`design-system/tokens/*.css`) are imported directly by `app/globals.css`, so a design sync updates the site.
+- Components are plain React + CSS classes (`ds-*`) and render on the server; hover states are pure CSS. Only the post pager and the TOC scroll-spy are client components.
+- Markdown output is styled under `.ds-prose`: `#`/`##` become numbered section headings that feed the TOC, code blocks use the CodeBlock look, blockquotes the PullQuote, tables the StatusTable.
 
 ## Performance & SEO
 
@@ -99,8 +104,16 @@ type PostData = {
   tags?: string[];
   bannerPhoto?: string;
   thumbnailPhoto?: string;
+  // optional, design system
+  badge?: string; // difficulty chip, e.g. HARD (also parsed from "[HARD]" in the title)
+  kind?: string; // meta label: writeup, research, guide, ... (derived from tags if missing)
+  display?: string; // big display word in the article header (defaults to the part before ":")
+  payload?: string; // text hex-dumped in the "latest" band on the homepage
+  redacted?: boolean; // off-topic post: dimmed row with a redacted title
 };
 ```
+
+In `subtitle`, wrap a phrase in `||double pipes||` to render it as a redaction bar that reveals on hover.
 
 For example, here is the frontmatter blog from the sample blog post (`md/blog/the-ultimate-tech-stack.md`):
 
@@ -128,7 +141,7 @@ Just add your Google Analytics ID (e.g. 'G-999999999-1') to `globals.ts` and dev
 
 ## Syntax Highlighting
 
-We use **Shiki** via `rehype-pretty-code` for syntax highlighting. This provides VS Code-caliber highlighting accuracy. A custom Shiki theme `lwlx-dark` in `lib/markdown.ts` ensures the code blocks match the site's aesthetic.
+We use **Shiki** via `rehype-pretty-code` for syntax highlighting. This provides VS Code-caliber highlighting accuracy. A custom Shiki theme `lwlx-xxd` in `lib/markdown.ts` uses the design system's three syntax colours (dim comments, pink keywords, blue-ink literals).
 
 Highlighting features:
 - **Title tags**: add `title="filename.js"` to your code blocks.

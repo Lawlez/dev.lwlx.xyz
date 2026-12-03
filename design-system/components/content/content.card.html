@@ -1,0 +1,33 @@
+<!-- @dsCard group="Components" viewport="1200x900" name="Content" subtitle="Post rows, headings, code, tables, figures" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;background:var(--surface-page)}.lbl{font:400 11px var(--font-mono);color:var(--text-dim);margin:0 0 8px}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const NS = window.DevLwlxXyzDesignSystem_6e750b;
+const { FeaturedPost, PostRow, SectionHeading, CodeBlock, StatusTable, PullQuote, StageList, DefinitionGrid, Figure, TableOfContents } = NS;
+function App(){return <div>
+<FeaturedPost offset="00000080" index="0x15" date="25.04.2026" title="Types of SQL Injection" subtitle="Dissection of in-band, inferential, and out-of-band attacks — with a payload cheat sheet." hex={<>27 4f 52 20 31 3d 31<br/>3b 2d 2d</>} payload="' OR 1=1;--" />
+<PostRow offset="00000090" index="0x14" title="privat1: Adversarial Perturbations" tags={['ml','privacy','research']} date="27.03.26" />
+<PostRow offset="000000a0" index="0x13" redacted title="Sustainable Daily: Shampoo & Soap" tags="off-topic / hover to declassify" date="09.06.24" />
+<PostRow offset="000000b0" index="0x0f" title="HTB: oBfsC4t10n" badge="HARD" tags="ctf / htb / writeup" date="07.05.22" />
+<div style={{display:'grid',gridTemplateColumns:'96px 220px minmax(0,1fr)',gap:0}}>
+<div style={{borderRight:'1px solid var(--border)'}}></div>
+<div style={{padding:'32px 20px',borderRight:'1px solid var(--border)'}}><TableOfContents items={['abstract','pipeline','attack arsenal','results']} active={1} /></div>
+<div style={{padding:'32px 40px 40px 48px',display:'grid',gridTemplateColumns:'1fr 1fr',gap:28}}>
+<div style={{display:'flex',flexDirection:'column',gap:20}}>
+<div><SectionHeading number="02">The pipeline</SectionHeading>
+<StageList items={[{label:'stage 1',title:'Structural distortions',detail:'pixelation → pixel shift → gaussian blur'},{label:'stage 2',title:'Adversarial attacks',detail:'PGD, FGM → adjust ε → iterate'},{label:'stage 5',title:'Verification',suffix:'(optional)',detail:'verify.py ensures misclassification',muted:true}]} /></div>
+<DefinitionGrid items={[{term:'PGD',desc:'Projected Gradient Descent.'},{term:'FGM',desc:'Fast Gradient Method.'}]} />
+<PullQuote>Flagged as a failure — yet the forbidden class is buried at rank #9.</PullQuote>
+</div>
+<div style={{display:'flex',flexDirection:'column',gap:20}}>
+<CodeBlock filename="privat1.py" language="python" code={'if not args.no_adv:\n    for attack_name in attack_list:\n        if attack_name == "fgm":\n            eps = args.eps * 0.8  # => != <='} />
+<StatusTable columns={['status','file','class','conf.']} widths="52px minmax(0,1fr) 90px 64px" rows={[{cells:['PASS','dfafedcb.jpg','lawn mower','20.10']},{cells:['FAIL','320c9ee5.jpg','schipperke','8.28'],fail:true}]} />
+<Figure src="../../assets/images/privat1-enhance2.png" caption="fig.2 ─ enhance2: edge detection" aspect="16/7" />
+</div></div></div>
+</div>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

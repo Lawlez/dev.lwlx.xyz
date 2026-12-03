@@ -1,0 +1,25 @@
+:root{
+/* grid */
+--gutter-w:96px;        /* hex-offset gutter column */
+--gutter-pad:16px;      /* gutter right padding */
+--page-pad-x:40px;      /* right page padding */
+--content-pad-l:20px;   /* padding after gutter rule */
+--col-gap:20px;
+--toc-w:220px;--prose-max:720px;--lede-max:640px;
+
+/* rhythm */
+--space-1:4px;--space-2:6px;--space-3:10px;--space-4:14px;--space-5:18px;--space-6:24px;--space-7:28px;--space-8:36px;--space-9:48px;--space-10:64px;
+--row-pad-y:18px;--row-pad-y-l:28px;--section-gap:48px;
+
+/* borders — hairlines only, no radii */
+--border-w:1px;--quote-rule-w:3px;--radius:0;
+/* elevation — none. Depth comes from 1px rules and ink steps. */
+--shadow:none;
+/* motion — hover swaps are instant */
+--dur-instant:0ms;/* @kind other */--dur-fast:120ms;/* @kind other */--ease:cubic-bezier(.2,0,0,1);/* @kind other */
+}
+
+/* article layout — responsive */
+:root{--article-head-pad:36px 40px 40px 20px;--article-display-size:132px;--article-title-size:64px;--banner-h:420px;--prose-pad:48px 0 64px 48px;--article-cols:var(--gutter-w) var(--toc-w) minmax(0,1fr) 40px}
+/* mobile (≤720px) */
+@media (max-width:720px){:root{--gutter-w:40px;--page-pad-x:16px;--content-pad-l:12px;--toc-w:100%;--article-head-pad:24px 16px 28px 12px;--article-display-size:80px;--article-title-size:36px;--banner-h:220px;--prose-pad:28px 16px 48px 12px;--article-cols:var(--gutter-w) minmax(0,1fr)}}

@@ -14,6 +14,7 @@ tags:
 thumbnailPhoto: /dsg/clrs.webp
 bannerPhoto: /
 canonicalUrl:
+redacted: true
 ---
 
 # Discovering Sustainable Living: Soeder's Natural Soaps

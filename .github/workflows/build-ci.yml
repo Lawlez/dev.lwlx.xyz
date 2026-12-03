@@ -1,29 +1,72 @@
 # Build and verify the Next.js blog
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
 
 name: Nextjs Build
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   pull_request:
-    branches: [ master, develop]
+    branches: [master, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
-
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [20, "latest"]
+        # Release lines only. `latest` resolves to the newest entry on nodejs.org,
+        # which can be a prerelease (Node 27 alphas since 29.10.2026); Yarn 1 rejects
+        # prereleases in every dependency's engines check.
+        node-version: [22, 24, 26]
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v4
-      with:
-        node-version: ${{ matrix.node-version }}
-        cache: 'yarn'
-    - run: yarn install --frozen-lockfile --network-timeout 1000000000
-    - run: yarn build
+      - uses: actions/checkout@v7
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: yarn
+
+      - run: yarn install --frozen-lockfile
+
+      - run: yarn build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+  static-export:
+    # The Cloudflare Pages build (out/)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: yarn
+
+      - run: yarn install --frozen-lockfile
+
+      - run: yarn build:static
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Check export output
+        run: |
+          test -f out/index.html
+          test -f out/404.html
+          test -f out/sitemap.xml
+          if find out -type d -name '__next.*' | grep -q .; then
+            echo "::error::segment prefetch files were exported as folders"
+            exit 1
+          fi

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Blog post" description="dev.lwlx.xyz article: xxd header, display title, banner, sticky TOC, numbered sections using every content component" -->
+<helmet><script src="./ds-base.js"></script><style>body{margin:0;background:#0d0e10}</style></helmet>
+<div style="background:#0d0e10;color:#cfcfcb;min-height:100vh">
+<x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.TopBar" offset="0x0016" path="/blog/your-post-slug" items="{{ topItems }}" hint-size="100%,48px"></x-import>
+<div style="display:grid;grid-template-columns:var(--gutter-w,96px) minmax(0,1fr);border-bottom:1px solid #2a2b2e">
+<div style="padding:36px 8px 0 0;font:400 11px/2.2 'Fira Code',monospace;color:#55565a;text-align:right;border-right:1px solid #2a2b2e">0000<br>0010<br>0020</div>
+<div style="padding:var(--article-head-pad);min-width:0">
+<div style="display:flex;flex-wrap:wrap;gap:4px 28px;font:400 12px 'Fira Code',monospace;color:#8b8c8f"><span style="color:#F07693">0x16</span><span>writeup</span><span>03.12.2026</span><span>lwlx · @0x0000005</span><span>ctf / htb / writeup</span></div>
+<div style="font:900 var(--article-display-size)/.82 'Archivo',sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:-.02em;margin-top:24px;color:#e9e9e6">HTB<span style="color:#F07693">:</span></div>
+<div style="font:800 var(--article-title-size)/.92 'Archivo',sans-serif;font-stretch:68%;text-transform:uppercase;margin-top:10px;max-width:960px;color:#e9e9e6">Your post title goes here</div>
+<div style="font:400 20px/1.45 'Archivo',sans-serif;color:#b9b9b5;margin-top:22px;max-width:640px">One-line subtitle with a single <x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.Redacted" hint-size="120px,20px">redacted phrase</x-import> that declassifies on hover.</div>
+</div></div>
+<div style="display:grid;grid-template-columns:var(--gutter-w,96px) minmax(0,1fr);border-bottom:1px solid #2a2b2e">
+<div style="border-right:1px solid #2a2b2e;padding:16px 8px 0 0;font:400 11px 'Fira Code',monospace;color:#55565a;text-align:right">fig.0</div>
+<img src="../../assets/images/default.jpg" alt="" style="display:block;width:100%;height:var(--banner-h);object-fit:cover;background:#16171a">
+</div>
+<div style="display:grid;grid-template-columns:var(--article-cols)">
+<div style="border-right:1px solid #2a2b2e"></div>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><div style="border-right:1px solid #2a2b2e"><div style="position:sticky;top:0;padding:48px 20px"><x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.TableOfContents" items="{{ toc }}" active="{{ active }}" on-select="{{ setActive }}" hint-size="180px,200px"></x-import></div></div></sc-if>
+<div style="padding:var(--prose-pad);max-width:768px;min-width:0;font:400 18px/1.65 'Archivo',sans-serif;color:#cfcfcb">
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><div style="margin-bottom:28px;border-bottom:1px solid #2a2b2e;padding-bottom:8px"><x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.TableOfContents" items="{{ toc }}" active="{{ active }}" on-select="{{ setActive }}" hint-size="100%,30px"></x-import></div></sc-if>
+<x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.SectionHeading" number="01" hint-size="100%,40px">Recon</x-import>
+<p style="margin:0 0 18px;font-size:20px;color:#e9e9e6;text-wrap:pretty">Lead paragraph in heading colour. Name the target, the goal and what made it interesting. Mention tools inline like <x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.InlineCode" hint-size="60px,18px">nmap -sC -sV</x-import>.</p>
+<p style="margin:0 0 48px;text-wrap:pretty">Body paragraph. Conversational, first person, precise. <strong style="color:#e9e9e6">Bold</strong> the key nouns.</p>
+<x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.SectionHeading" number="02" hint-size="100%,40px">Attack chain</x-import>
+<div style="margin-bottom:48px"><x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.StageList" items="{{ stages }}" hint-size="100%,260px"></x-import></div>
+<x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.SectionHeading" number="03" hint-size="100%,40px">Payloads</x-import>
+<div style="margin-bottom:28px"><x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.DefinitionGrid" items="{{ defs }}" hint-size="100%,180px"></x-import></div>
+<div style="margin-bottom:48px"><x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.CodeBlock" filename="exploit.sh" language="bash" code="{{ code }}" hint-size="100%,200px"></x-import></div>
+<x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.SectionHeading" number="04" hint-size="100%,40px">Results</x-import>
+<div style="margin-bottom:28px"><x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.StatusTable" columns="{{ cols }}" widths="64px minmax(0,1fr) 120px 80px" rows="{{ rows }}" hint-size="100%,160px"></x-import></div>
+<div style="margin-bottom:28px"><x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.Figure" src="../../assets/images/htb-black-hole.jpg" caption="fig.1 ─ describe the screenshot" hint-size="100%,360px"></x-import></div>
+<div style="margin-bottom:48px"><x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.PullQuote" hint-size="100%,60px">One takeaway sentence, max twice per article.</x-import></div>
+<x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.SectionHeading" number="05" hint-size="100%,40px">Conclusion</x-import>
+<p style="margin:0;text-wrap:pretty">Wrap up with the fix: what the defender should do. End on a dry one-liner.</p>
+</div>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><div></div></sc-if>
+</div>
+<x-import component-from-global-scope="DevLwlxXyzDesignSystem_6e750b.Footer" border-top="{{ true }}" left="← 0x15 Types of SQL Injection" right="0x17 next post →" hint-size="100%,52px"></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { active: 0, narrow: typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches };
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 720px)');
+    this.onMq = () => this.setState({ narrow: this.mq.matches });
+    this.mq.addEventListener('change', this.onMq);
+  }
+  componentWillUnmount() { this.mq && this.mq.removeEventListener('change', this.onMq); }
+  renderVals() {
+    const n = this.state.narrow;
+    return {
+      narrow: n, wide: !n, active: this.state.active,
+      setActive: (i) => this.setState({ active: i }),
+      topItems: [{ label: '← index', href: '/' }, { label: 'github ↗', href: 'https://github.com/Lawlez' }, { label: 'twitter ↗', href: 'https://twitter.com/0x0000005' }],
+      toc: ['recon', 'attack chain', 'payloads', 'results', 'conclusion'],
+      stages: [
+        { label: 'step 1', title: 'Enumerate', detail: 'nmap → gobuster → subdomain sweep' },
+        { label: 'step 2', title: 'Foothold', detail: 'param fuzz → sqli → creds' },
+        { label: 'step 3', title: 'Escalate', detail: 'sudo -l → gtfobins → root' },
+        { label: 'step 4', title: 'Cleanup', suffix: '(optional)', detail: 'remove artefacts', muted: true },
+      ],
+      defs: [{ term: 'TERM', desc: 'Short definition.' }, { term: 'TERM', desc: 'Short definition.' }],
+      code: "#!/bin/bash\n# replace with your exploit\nnc -lvnp 4444\ncurl -s \"http://target/item?id=1' OR 1=1;--\"",
+      cols: ['status', 'target', 'result', 'time'],
+      rows: [{ cells: ['PASS', '10.10.10.1', 'user.txt', '00:12'] }, { cells: ['FAIL', '10.10.10.1', 'root.txt', '—'], fail: true, note: 'retry' }],
+    };
+  }
+}
+</script>
+</body>
+</html>
