@@ -1,0 +1,23 @@
+:root{
+/* base — ink (dark ground) */
+--ink-0:#0d0e10;--ink-1:#16171a;--ink-2:#1e1f22;--ink-3:#2a2b2e;
+/* base — paper (text on ink) */
+--paper-0:#e9e9e6;--paper-1:#cfcfcb;--paper-2:#b9b9b5;--paper-3:#8b8c8f;--paper-4:#55565a;
+/* brand */
+--lwlx-pink:#F07693;--lwlx-blue:#1177AB;--lwlx-blue-ink:#6FB6E0;--white:#ffffff;
+/* legacy v2 site (neumorphic) — reference only */
+--legacy-bg:#141414;--legacy-sand:#C9C0BE;--legacy-accent:#04060A;
+
+/* semantic */
+--surface-page:var(--ink-0);--surface-raised:var(--ink-1);--surface-code:var(--ink-1);
+--border:var(--ink-3);--border-soft:var(--ink-2);
+--text-heading:var(--paper-0);--text-body:var(--paper-1);--text-lede:var(--paper-2);--text-meta:var(--paper-3);--text-dim:var(--paper-4);
+--signal:var(--lwlx-pink);             /* indices, prompts, punctuation, FAIL, keywords */
+--highlight-bg:var(--lwlx-blue);       /* row hover / selection */
+--highlight-fg:var(--white);
+--code-ink:var(--lwlx-blue-ink);       /* inline code, identifiers, strings, quote rule */
+--redact:var(--paper-0);               /* redaction bar on body text */
+--redact-dim:var(--ink-3);             /* redaction bar on dimmed rows */
+--status-pass:var(--text-heading);--status-fail:var(--signal);
+--link:var(--paper-0);--link-hover:var(--signal);
+}

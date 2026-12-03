@@ -1,0 +1,17 @@
+<!-- @dsCard group="Components" viewport="700x260" name="Inline" subtitle="Redacted · Badge · Kbd · InlineCode · TagPath · Button" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;background:var(--surface-page)}.lbl{font:400 11px var(--font-mono);color:var(--text-dim);margin:0 0 8px}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const NS = window.DevLwlxXyzDesignSystem_6e750b;
+const { Redacted, Badge, Kbd, InlineCode, TagPath, Button } = NS;
+function App(){return <div style={{padding:'24px 28px',display:'flex',flexDirection:'column',gap:20,color:'var(--text-body)'}}>
+<div style={{font:'400 17px/1.5 var(--font-body)'}}>someone paid to <Redacted>break your login form</Redacted> · run <InlineCode>nc -lvnp 4444</InlineCode> · press <Kbd>space</Kbd></div>
+<div style={{display:'flex',gap:20,alignItems:'center',color:'var(--text-heading)'}}><Badge>EASY</Badge><Badge>MEDIUM</Badge><span style={{color:'var(--signal)'}}><Badge>HARD</Badge></span><TagPath tags={['ctf','htb','writeup']} /></div>
+<div style={{display:'flex',gap:12}}><Button>@0x0000005 on twitter ↗</Button><Button variant="signal">$ copy payload</Button><Button variant="ghost">-- more --</Button><Button disabled>disabled</Button></div>
+</div>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

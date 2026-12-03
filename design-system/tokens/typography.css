@@ -1,0 +1,24 @@
+:root{
+--font-display:'Archivo',ui-sans-serif,system-ui,sans-serif;
+--font-body:'Archivo',ui-sans-serif,system-ui,sans-serif;
+--font-mono:'Fira Code',ui-monospace,Menlo,Consolas,monospace;
+
+/* display — always uppercase, condensed via font-stretch */
+--display-xl-size:190px;--display-xl-lh:.8;/* @kind other */--display-xl-weight:900;/* @kind other */--display-xl-stretch:62%;/* @kind other */--display-xl-track:-.02em;/* @kind other */
+--display-l-size:132px;--display-l-lh:.82;/* @kind other */--display-l-weight:900;/* @kind other */--display-l-stretch:62%;/* @kind other */
+--h1-size:72px;--h1-lh:.88;/* @kind other */--h1-weight:800;/* @kind other */--h1-stretch:68%;/* @kind other */--h1-track:-.01em;/* @kind other */
+--h1-article-size:64px;--h1-article-lh:.92;/* @kind other */
+--h2-size:40px;--h2-lh:1;/* @kind other */--h2-weight:800;/* @kind other */--h2-stretch:68%;/* @kind other */
+--h3-size:30px;--h3-lh:1;/* @kind other */--h3-weight:700;/* @kind other */--h3-stretch:75%;/* @kind other */
+--title-size:18px;--title-lh:1.3;/* @kind other */--title-weight:700;/* @kind other */
+
+/* text */
+--lede-size:20px;--lede-lh:1.45;/* @kind other */
+--body-size:18px;--body-lh:1.65;/* @kind other */
+--intro-size:17px;--intro-lh:1.5;/* @kind other */
+--small-size:15px;--small-lh:1.5;/* @kind other */
+
+/* mono */
+--mono-size:12px;--mono-s-size:11px;--mono-index-size:13px;--mono-index-l-size:14px;
+--code-size:13.5px;--code-lh:1.75;/* @kind other */--inline-code-size:.9em;
+}

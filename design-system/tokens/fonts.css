@@ -1,0 +1,4 @@
+/* Webfonts — served from Google Fonts (no binaries in source repo).
+   Archivo: variable width (62–125%) + weight (100–900) — display + body.
+   Fira Code: the site's original mono, ligatures on — UI, meta, code. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Fira+Code:wght@300..700&display=swap');
