@@ -18,6 +18,12 @@ export type PostData = {
   tags?: string[]
   bannerPhoto?: string
   thumbnailPhoto?: string
+  /** Optional design-system fields (see design-system/README.md) */
+  badge?: string
+  kind?: string
+  display?: string
+  payload?: string
+  redacted?: boolean
 }
 
 type RawFile = { path: string; contents: string }
@@ -51,6 +57,11 @@ export const mdToPost = (file: RawFile): PostData => {
     authorTwitter: metadata.data.authorTwitter || null,
     bannerPhoto: metadata.data.bannerPhoto || null,
     thumbnailPhoto: metadata.data.thumbnailPhoto || null,
+    badge: metadata.data.badge || undefined,
+    kind: metadata.data.kind || undefined,
+    display: metadata.data.display || undefined,
+    payload: metadata.data.payload || undefined,
+    redacted: metadata.data.redacted === true,
     content: metadata.content,
   }
 

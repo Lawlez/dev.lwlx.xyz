@@ -13,6 +13,7 @@ import NextImage from 'next/image'
 const Image: React.FC<{
   src: string
   alt?: string
+  className?: string
   style?: React.CSSProperties
   priority?: boolean
   fill?: boolean
@@ -21,6 +22,7 @@ const Image: React.FC<{
 }> = ({
   src,
   alt = '',
+  className,
   style,
   priority = false,
   fill = false,
@@ -41,6 +43,7 @@ const Image: React.FC<{
         alt={alt}
         fill
         priority={priority}
+        className={className}
         style={{ objectFit: 'cover', ...style }}
       />
     )
@@ -53,6 +56,7 @@ const Image: React.FC<{
       width={width || 1200}
       height={height || 630}
       priority={priority}
+      className={className}
       style={{ width: '100%', height: 'auto', ...style }}
     />
   )

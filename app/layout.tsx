@@ -1,6 +1,5 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
-import Providers from './Providers'
 import { globals } from '../globals'
 import './globals.css'
 
@@ -24,6 +23,14 @@ export const metadata: Metadata = {
   icons: {
     icon: '/favicon.ico',
   },
+  alternates: {
+    types: { 'application/rss+xml': '/rss.xml' },
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#0d0e10',
+  colorScheme: 'dark',
 }
 
 export default function RootLayout({
@@ -34,27 +41,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.gstatic.com" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Archivo (variable width + weight) for display/body, Fira Code for UI/meta/code */}
         <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-        />
-        <link
-          href="https://fonts.gstatic.com/s/firacode/v10/uU9eCBsR6Z2vfE9aq3bL0fxyUs4tcw4W_D1sJVD7MOzlojwUKQ.woff"
-          rel="preload"
-          crossOrigin="anonymous"
-          type="font/woff2"
-          as="font"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Fira+Code:wght@300..700&display=swap"
           rel="stylesheet"
         />
       </head>
       <body>
-        <Providers>
-          {children}
-        </Providers>
+        {children}
         {globals.googleAnalyticsId && (
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${globals.googleAnalyticsId}`}
