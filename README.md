@@ -1,5 +1,5 @@
 <p align="center">
-  <h1 align="center">dev.lwlx.xyz v2.0.0</h1>
+  <h1 align="center">dev.lwlx.xyz v3.0.0</h1>
 </p>
 <p align="center">
   A high-performance developer blog modernized for 2026.<br/>
