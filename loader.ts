@@ -80,7 +80,8 @@ export const mdToPost = (file: RawFile): PostData => {
 export const loadMarkdownFiles = (pattern: string): RawFile[] => {
   const mdDir = path.join(process.cwd(), 'md')
   const globModule = require('glob')
-  const blogPaths: string[] = globModule.sync(pattern, { cwd: mdDir })
+  // posix: forward slashes on Windows too, since post paths become URLs
+  const blogPaths: string[] = globModule.sync(pattern, { cwd: mdDir, posix: true })
   return blogPaths.map((filePath: string) => loadMarkdownFile(filePath))
 }
 

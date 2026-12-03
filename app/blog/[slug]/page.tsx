@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { BlogPost } from '../../../components/BlogPost'
 import { loadPost, getBlogSlugs, loadBlogPosts } from '../../../loader'
 import { renderPost } from '../../../lib/markdown'
-import { slugOf, toPostView } from '../../../lib/post-format'
+import { parseTitle, slugOf, toPostView } from '../../../lib/post-format'
 import { globals } from '../../../globals'
 
 /** Check if an image path is actually valid (not empty, not just '/') */
@@ -12,6 +12,9 @@ const validImagePath = (p?: string | null): p is string =>
 type Props = {
   params: Promise<{ slug: string }>
 }
+
+// Only the generated slugs exist; anything else renders not-found instead of a 500
+export const dynamicParams = false
 
 /**
  * Generate static params for all blog posts at build time.
@@ -28,12 +31,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = loadPost(`blog/${slug}.md`)
+  const { title } = parseTitle(post.title)
 
   return {
-    title: post.subtitle ? `${post.title} — ${post.subtitle}` : post.title,
+    title: post.subtitle ? `${title} — ${post.subtitle}` : title,
     description: post.description || undefined,
     openGraph: {
-      title: post.title,
+      title,
       description: post.description || undefined,
       url: `${globals.url}/blog/${slug}`,
       siteName: globals.siteName,
@@ -44,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
+      title,
       description: post.description || undefined,
       site: globals.twitterHandle,
       creator: globals.twitterHandle,
