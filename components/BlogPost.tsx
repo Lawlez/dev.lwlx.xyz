@@ -69,7 +69,12 @@ export const BlogPost: React.FC<{
                 <span>{author}</span>
                 <span>{view.tags.join(' / ')}</span>
               </div>
-              <div className='ds-article-head__display' aria-hidden='true'>
+              <div
+                className='ds-article-head__display'
+                aria-hidden='true'
+                // hex index fallback keeps its lowercase "0x"
+                style={display === view.index ? { textTransform: 'none' } : undefined}
+              >
                 {display}
                 <span className='ds-signal'>{accent}</span>
               </div>
