@@ -17,6 +17,9 @@ tags:
 thumbnailPhoto: /default-thumb.jpg
 bannerPhoto: /default
 canonicalUrl:
+kind: guide
+display: SQLi
+payload: "' OR 1=1;--"
 ---
 
 ## **Types of SQL Injection (SQLi)**
