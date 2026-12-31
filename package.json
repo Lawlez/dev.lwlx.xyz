@@ -20,7 +20,7 @@
     "deploy:cloudflare": "node scripts/build-static.mjs && npx wrangler pages deploy out --project-name=dev-lwlx-xyz"
   },
   "dependencies": {
-    "glob": "^15.0.0",
+    "glob": "^15.0.14",
     "gray-matter": "^4.0.3",
     "next": "^16.5.0",
     "react": "^19.3.1",
